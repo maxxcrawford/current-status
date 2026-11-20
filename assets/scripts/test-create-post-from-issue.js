@@ -112,6 +112,7 @@ async function testCreatesPostFromAttachment() {
   assert.equal(result.postId, '20260530T1435');
   assert.equal(result.issueTitle, 'Post : May 30 2026, 2:35 PM');
   assert.equal(result.assetPath.endsWith('assets/img/content/20260530T1435.webp'), true);
+  assert.equal(result.threadsAssetPath.endsWith('assets/img/content/20260530T1435.jpg'), true);
   assert.equal(Fs.existsSync(Path.join(assetDir, '20260530T1435.webp')), true);
   assert.equal(result.sourceExtension, 'jpg');
   assert.equal(result.optimized, 'true');
@@ -119,6 +120,8 @@ async function testCreatesPostFromAttachment() {
   assert.equal(data.posts[0].fullTime, '2:35 PM • May 30, 2026');
   assert.equal(data.posts[0].image, 'https://current-status.com/assets/img/content/20260530T1435.webp');
   assert.equal(data.posts[0].displayImage, 'assets/img/content/20260530T1435.webp');
+  assert.equal(data.posts[0].threadsImage, 'https://current-status.com/assets/img/content/20260530T1435.jpg');
+  assert.equal(imageSize(Fs.readFileSync(Path.join(assetDir, '20260530T1435.jpg'))).type, 'jpg');
   assert.equal('socialImage' in data.posts[0], false);
   assert.equal(imageSize(Fs.readFileSync(Path.join(assetDir, '20260530T1435.webp'))).width <= 900, true);
   assert.equal(data.posts[0].imageAltDesc, 'Vintage toy package on a red and green background');
@@ -152,6 +155,7 @@ async function testDownloadsGifUrlAndUsesRatioOverride() {
   assert.equal(data.posts[0].displayImage, 'assets/img/content/20260530T1435.gif');
   assert.equal(data.posts[0].ratio, '5-4');
   assert.equal(Fs.existsSync(Path.join(assetDir, '20260530T1435.gif')), true);
+  assert.equal(imageSize(Fs.readFileSync(Path.join(assetDir, '20260530T1435.jpg'))).type, 'jpg');
   assert.equal('socialImage' in data.posts[0], false);
 }
 
@@ -191,6 +195,52 @@ async function testPngUploadsUseVerifiedFormats() {
     assert.equal(result.optimized, String(scenario.optimized));
     assert.equal('socialImage' in post, false);
     if (!scenario.optimized) assert.deepEqual(stored, png);
+  }
+}
+
+async function testIncompatibleThreadsImageKeepsSitePost() {
+  const tallPng = Buffer.from(
+    'iVBORw0KGgoAAAANSUhEUgAAABQAAAEsCAMAAAD0CWNLAAAAA1BMVEX///+nxBvIAAAAHUlEQVRYw+3BMQEAAADCoPVPbQsvoAAAAAAAAH4GGJwAAYj4GYwAAAAASUVORK5CYII=',
+    'base64'
+  );
+  const scenarios = [
+    { image: tallPng, reason: /aspect ratio limit/ },
+    { image: Fs.readFileSync(Path.resolve(__dirname, '../../favicon.png')), reason: /Could not generate/, unavailableEncoder: true },
+  ];
+  for (const { image, reason, unavailableEncoder } of scenarios) {
+    const dir = tempDir();
+    const dataPath = writeData(dir);
+    const assetDir = Path.join(dir, 'assets');
+    const magickPath = process.env.MAGICK_PATH;
+    const warn = console.warn;
+    const warnings = [];
+
+    try {
+      if (unavailableEncoder) process.env.MAGICK_PATH = Path.join(dir, 'missing-magick');
+      console.warn = message => warnings.push(message);
+      const result = await createPostFromIssue({
+        event: event(issueBody({
+          imageSource: 'https://example.com/image.png',
+          altText: 'Test image',
+          backgroundColor: '123456',
+          ratioOverride: '1-1',
+        })),
+        assetDir,
+        dataPath,
+        fetchImpl: async () => new Response(image, { headers: { 'content-type': 'image/png' } }),
+        now: new Date('2026-05-30T19:35:00Z'),
+      });
+      const [post] = JSON.parse(Fs.readFileSync(dataPath, 'utf8')).posts;
+      assert.equal(result.action, 'created');
+      assert.equal(post.threadsImage, null);
+      assert.equal(result.threadsAssetPath, '');
+      assert.deepEqual(Fs.readdirSync(assetDir), [result.filename]);
+      assert.match(warnings[0], reason);
+    } finally {
+      console.warn = warn;
+      if (magickPath === undefined) delete process.env.MAGICK_PATH;
+      else process.env.MAGICK_PATH = magickPath;
+    }
   }
 }
 
@@ -359,6 +409,7 @@ function testRatioNormalization() {
   await testUsesExistingRatiosForDetection();
   await testCreatesPostFromAttachment();
   await testPngUploadsUseVerifiedFormats();
+  await testIncompatibleThreadsImageKeepsSitePost();
   await testDownloadsGifUrlAndUsesRatioOverride();
   await testUnauthorizedAuthorIsIgnored();
   await testInvalidColorFails();
