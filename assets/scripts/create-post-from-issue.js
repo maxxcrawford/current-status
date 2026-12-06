@@ -2,6 +2,7 @@ const Fs = require('fs');
 const Path = require('path');
 const { imageSize } = require('../../lib/image-size');
 const { optimizeImage } = require('../../lib/optimize-image');
+const { generateJpeg, validateThreadsJpeg } = require('../../lib/threads-image');
 
 const rootDir = Path.resolve(__dirname, '../..');
 const DEFAULT_DATA_PATH = Path.join(rootDir, 'data.json');
@@ -494,13 +495,14 @@ function assertNoPostCollision(data, guid, assetPath) {
   }
 }
 
-function buildPost({ postId, fullTime, filename, altText, ratio, color }) {
+function buildPost({ postId, fullTime, filename, threadsFilename, altText, ratio, color }) {
   const displayImage = `assets/img/content/${filename}`;
 
   return {
     guid: `#${postId}`,
     fullTime,
     image: `${CURRENT_STATUS_ORIGIN}/${displayImage}`,
+    threadsImage: threadsFilename ? `${CURRENT_STATUS_ORIGIN}/assets/img/content/${threadsFilename}` : null,
     displayImage,
     imageAltDesc: altText,
     ratio,
@@ -550,19 +552,37 @@ async function createPostFromIssue(options = {}) {
   const storedImage = optimizeImage(downloadedImage.buffer, downloadedImage.extension, options.optimize);
   const filename = `${postId}.${storedImage.extension}`;
   const assetPath = Path.join(assetDir, filename);
+  assertNoPostCollision(data, `#${postId}`, assetPath);
+  Fs.mkdirSync(assetDir, { recursive: true });
+  Fs.writeFileSync(assetPath, storedImage.buffer);
+
+  let threadsFilename;
+  let threadsAssetPath = '';
+  try {
+    const jpegFilename = `${postId}.jpg`;
+    const usesSiteImage = filename === jpegFilename;
+    const jpeg = usesSiteImage ? storedImage.buffer : generateJpeg(downloadedImage.buffer);
+    validateThreadsJpeg(jpeg);
+    if (!usesSiteImage) {
+      const jpegPath = Path.join(assetDir, jpegFilename);
+      Fs.writeFileSync(jpegPath, jpeg, { flag: 'wx' });
+      threadsAssetPath = relativePath(jpegPath);
+    }
+    threadsFilename = jpegFilename;
+  } catch (error) {
+    console.warn(`Skipping Threads for #${postId}: ${error.message}`);
+  }
+
   const post = buildPost({
     postId,
     fullTime,
     filename,
+    threadsFilename,
     altText,
     ratio,
     color,
   });
 
-  assertNoPostCollision(data, post.guid, assetPath);
-
-  Fs.mkdirSync(assetDir, { recursive: true });
-  Fs.writeFileSync(assetPath, storedImage.buffer);
   data.posts.unshift(post);
   Fs.writeFileSync(dataPath, `${JSON.stringify(data, null, 2)}\n`);
 
@@ -574,6 +594,7 @@ async function createPostFromIssue(options = {}) {
     guid: post.guid,
     filename,
     assetPath: relativePath(assetPath),
+    threadsAssetPath,
     dataPath: relativePath(dataPath),
     sourceExtension: downloadedImage.extension,
     optimized: String(storedImage.optimized),

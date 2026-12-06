@@ -118,6 +118,8 @@ async function testHttpClientPublishesImage() {
     });
   };
   const topPost = post();
+  topPost.threadsImage = topPost.image;
+  topPost.image = topPost.image.replace(/\.jpg$/, '.webp');
   const result = await publishLatestDirect({
     data: { posts: [topPost] },
     accessToken: 'test-token',
@@ -201,6 +203,25 @@ async function testBlobPublishAndNoop() {
     imageUrl: 'https://deploy.example/assets/img/content/20260529T0737.jpg',
     altText: topPost.imageAltDesc,
   });
+}
+
+async function testSkipDoesNotBlockTheNextThreadsPost() {
+  const skippedPost = { ...post(), threadsImage: null };
+  const store = new MemoryStore();
+  const calls = { containers: [], statuses: [], publications: [], lookups: [] };
+  const options = { store, threadsClient: createMockClient(calls) };
+  const skipped = { ...options, data: { posts: [skippedPost] } };
+  const expected = { action: 'noop', reason: 'no_compatible_image', guid: skippedPost.guid };
+
+  assert.deepEqual(await publishLatest(skipped), expected);
+  assert.deepEqual(await publishLatestDirect(skipped), expected);
+  assert.equal(calls.containers.length, 0);
+  assert.equal(await store.get(postKey(skippedPost.guid)), null);
+
+  const nextPost = post('#20260530T0737');
+  const published = await publishLatest({ ...options, data: { posts: [nextPost, skippedPost] } });
+  assert.equal(published.action, 'published');
+  assert.equal(calls.containers.length, 1);
 }
 
 async function testFailedPublishReleasesClaim() {
@@ -335,6 +356,7 @@ async function testMissingToken() {
   await testHttpClientPublishesImage();
   await testApiErrorsDoNotExposeToken();
   await testBlobPublishAndNoop();
+  await testSkipDoesNotBlockTheNextThreadsPost();
   await testFailedPublishReleasesClaim();
   await testContainerPollingWaitsUntilFinished();
   await testContainerErrorStopsBeforePublish();

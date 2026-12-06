@@ -68,11 +68,16 @@ jobs:
           BRANCH_NAME: ${{ steps.create-post.outputs.branchName }}
           POST_ID: ${{ steps.create-post.outputs.postId }}
           ASSET_PATH: ${{ steps.create-post.outputs.assetPath }}
+          THREADS_ASSET_PATH: ${{ steps.create-post.outputs.threadsAssetPath }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$BRANCH_NAME"
-          git add data.json rss.xml "$ASSET_PATH"
+          assets=("$ASSET_PATH")
+          if [[ -n "$THREADS_ASSET_PATH" ]]; then
+            assets+=("$THREADS_ASSET_PATH")
+          fi
+          git add data.json rss.xml "${assets[@]}"
           git commit -m "Add status post $POST_ID"
           git push --set-upstream origin "$BRANCH_NAME"
 

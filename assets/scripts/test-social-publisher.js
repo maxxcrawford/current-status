@@ -332,6 +332,27 @@ async function testPublishAllAllowsPartialFailure() {
   assert.equal((await threadsStore.get(postKey(topPost.guid))).status, 'published');
 }
 
+async function testPublishAllContinuesWhenThreadsSkips() {
+  const topPost = { ...post('#20260529T0737'), threadsImage: null };
+  const mastodonCalls = { fetches: [], media: [], statuses: [] };
+  const blueskyCalls = { fetches: [], uploads: [], posts: [] };
+
+  const result = await publishAllLatest({
+    data: { posts: [topPost] },
+    stores: { mastodon: new MemoryStore(), bluesky: new MemoryStore() },
+    onlyTop: true,
+    mastodonClient: createMastodonClient(mastodonCalls),
+    blueskyClient: createBlueskyClient(blueskyCalls),
+    fetchImpl: createFetch(mastodonCalls),
+    identifier: 'maxx.example.com',
+  });
+
+  assert.equal(result.services.mastodon.action, 'published');
+  assert.equal(result.services.bluesky.action, 'published');
+  assert.equal(result.services.threads.reason, 'no_compatible_image');
+  assert.equal(result.failed, 0);
+}
+
 async function testDirectLocalPublishersDoNotNeedStores() {
   const topPost = { ...post('#20260529T0737'), socialImage: 'https://uploads.example/original.png' };
   const mastodonCalls = { fetches: [], media: [], statuses: [] };
@@ -371,6 +392,7 @@ async function testDirectLocalPublishersDoNotNeedStores() {
   await testBlueskyAlreadyRecordedNoops();
   await testServiceStoresAreIndependent();
   await testPublishAllAllowsPartialFailure();
+  await testPublishAllContinuesWhenThreadsSkips();
   await testDirectLocalPublishersDoNotNeedStores();
   console.log('social publisher tests passed.');
 })();
