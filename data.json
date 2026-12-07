@@ -1,6 +1,16 @@
 {
   "posts": [
     {
+      "guid": "#20261207T0931",
+      "fullTime": "9:31 AM • December 7, 2026",
+      "image": "https://current-status.com/assets/img/content/20261207T0931.webp",
+      "threadsImage": "https://current-status.com/assets/img/content/20261207T0931.jpg",
+      "displayImage": "assets/img/content/20261207T0931.webp",
+      "imageAltDesc": "A man in a dark suit sits with his fingertips pressed together at the far end of a conference table in a wood-paneled room.",
+      "ratio": "3-4",
+      "color": "#864229"
+    },
+    {
       "guid": "#20261206T1115",
       "fullTime": "11:15 AM • December 6, 2026",
       "image": "https://current-status.com/assets/img/content/20261206T1115.webp",
