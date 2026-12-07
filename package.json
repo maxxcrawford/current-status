@@ -35,7 +35,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@netlify/blobs": "^11.1.9",
+    "@netlify/blobs": "^11.1.12",
     "dayjs": "^1.11.23",
     "dotenv": "^18.0.10",
     "masto": "^8.0.1",
@@ -46,9 +46,9 @@
     "node": "22.22.3"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/cli": "^4.3.5",
     "tailwindcss": "^4.3.3",
-    "vite": "^8.3.8"
+    "vite": "^8.4.1"
   }
 }
