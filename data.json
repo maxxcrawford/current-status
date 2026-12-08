@@ -1,6 +1,16 @@
 {
   "posts": [
     {
+      "guid": "#20261207T2031",
+      "fullTime": "8:31 PM • December 7, 2026",
+      "image": "https://current-status.com/assets/img/content/20261207T2031.webp",
+      "threadsImage": "https://current-status.com/assets/img/content/20261207T2031.jpg",
+      "displayImage": "assets/img/content/20261207T2031.webp",
+      "imageAltDesc": "Clippy stands on yellow lined paper with a speech bubble that reads “time is a flat circle”.",
+      "ratio": "1-1",
+      "color": "#FEFEFE"
+    },
+    {
       "guid": "#20261207T0931",
       "fullTime": "9:31 AM • December 7, 2026",
       "image": "https://current-status.com/assets/img/content/20261207T0931.webp",
