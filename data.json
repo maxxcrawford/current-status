@@ -1,6 +1,16 @@
 {
   "posts": [
     {
+      "guid": "#20261208T1453",
+      "fullTime": "2:53 PM • December 8, 2026",
+      "image": "https://current-status.com/assets/img/content/20261208T1453.webp",
+      "threadsImage": "https://current-status.com/assets/img/content/20261208T1453.jpg",
+      "displayImage": "assets/img/content/20261208T1453.webp",
+      "imageAltDesc": "Colorful cartoon characters show off a laptop, camera, and smartwatch beside stacked yellow boxes reading “Cyber Monday Deals.”",
+      "ratio": "2-3",
+      "color": "#E6D400"
+    },
+    {
       "guid": "#20261207T2031",
       "fullTime": "8:31 PM • December 7, 2026",
       "image": "https://current-status.com/assets/img/content/20261207T2031.webp",
