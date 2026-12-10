@@ -1,6 +1,16 @@
 {
   "posts": [
     {
+      "guid": "#20261210T1023",
+      "fullTime": "10:23 AM • December 10, 2026",
+      "image": "https://current-status.com/assets/img/content/20261210T1023.webp",
+      "threadsImage": "https://current-status.com/assets/img/content/20261210T1023.jpg",
+      "displayImage": "assets/img/content/20261210T1023.webp",
+      "imageAltDesc": "A man in black sunglasses and a leather jacket with a brown shearling collar looks to the side.",
+      "ratio": "5-9",
+      "color": "#46413D"
+    },
+    {
       "guid": "#20261209T1512",
       "fullTime": "3:12 PM • December 9, 2026",
       "image": "https://current-status.com/assets/img/content/20261209T1512.webp",
