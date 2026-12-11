@@ -1,6 +1,16 @@
 {
   "posts": [
     {
+      "guid": "#20261211T1059",
+      "fullTime": "10:59 AM • December 11, 2026",
+      "image": "https://current-status.com/assets/img/content/20261211T1059.webp",
+      "threadsImage": "https://current-status.com/assets/img/content/20261211T1059.jpg",
+      "displayImage": "assets/img/content/20261211T1059.webp",
+      "imageAltDesc": "A man in an orange shirt and black vest poses with seven women in matching blue uniforms, tall hats, and white bob wigs.",
+      "ratio": "2-3",
+      "color": "#2D4C83"
+    },
+    {
       "guid": "#20261210T1023",
       "fullTime": "10:23 AM • December 10, 2026",
       "image": "https://current-status.com/assets/img/content/20261210T1023.webp",
