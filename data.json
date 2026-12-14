@@ -1,6 +1,16 @@
 {
   "posts": [
     {
+      "guid": "#20261214T0913",
+      "fullTime": "9:13 AM • December 14, 2026",
+      "image": "https://current-status.com/assets/img/content/20261214T0913.webp",
+      "threadsImage": "https://current-status.com/assets/img/content/20261214T0913.jpg",
+      "displayImage": "assets/img/content/20261214T0913.webp",
+      "imageAltDesc": "Three cartoon raccoons from the game, Dumpster Gang, gather around a dumpster at night, wearing a fedora, a traffic cone, and a yellow hard hat.",
+      "ratio": "9-16",
+      "color": "#2A3958"
+    },
+    {
       "guid": "#20261211T1059",
       "fullTime": "10:59 AM • December 11, 2026",
       "image": "https://current-status.com/assets/img/content/20261211T1059.webp",
