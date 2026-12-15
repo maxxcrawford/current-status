@@ -1,6 +1,16 @@
 {
   "posts": [
     {
+      "guid": "#20261215T1028",
+      "fullTime": "10:28 AM • December 15, 2026",
+      "image": "https://current-status.com/assets/img/content/20261215T1028.webp",
+      "threadsImage": "https://current-status.com/assets/img/content/20261215T1028.jpg",
+      "displayImage": "assets/img/content/20261215T1028.webp",
+      "imageAltDesc": "Run the Jewels’ RTJ4 album cover showing a faceted finger-gun gesture and clenched fist in black, red, and gold against magenta",
+      "ratio": "1-1",
+      "color": "#B90F6F"
+    },
+    {
       "guid": "#20261214T2307",
       "fullTime": "11:07 PM • December 14, 2026",
       "image": "https://current-status.com/assets/img/content/20261214T2307.webp",
