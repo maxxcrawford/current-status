@@ -1,6 +1,16 @@
 {
   "posts": [
     {
+      "guid": "#20261214T2307",
+      "fullTime": "11:07 PM • December 14, 2026",
+      "image": "https://current-status.com/assets/img/content/20261214T2307.webp",
+      "threadsImage": "https://current-status.com/assets/img/content/20261214T2307.jpg",
+      "displayImage": "assets/img/content/20261214T2307.webp",
+      "imageAltDesc": "A person in a black suit and reflective robot helmet (Thomas Bangalter of Daft Punk) stands with their arms outstretched while a security guard checks them.",
+      "ratio": "5-7",
+      "color": "#211E1F"
+    },
+    {
       "guid": "#20261214T0913",
       "fullTime": "9:13 AM • December 14, 2026",
       "image": "https://current-status.com/assets/img/content/20261214T0913.webp",
