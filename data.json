@@ -1,6 +1,16 @@
 {
   "posts": [
     {
+      "guid": "#20261216T1430",
+      "fullTime": "2:30 PM • December 16, 2026",
+      "image": "https://current-status.com/assets/img/content/20261216T1430.webp",
+      "threadsImage": "https://current-status.com/assets/img/content/20261216T1430.jpg",
+      "displayImage": "assets/img/content/20261216T1430.webp",
+      "imageAltDesc": "The band, Captain Geech and the Shrimp Shack Shooters, dressed in white sailor uniforms perform beneath a large wooden “Shrimp” sign.",
+      "ratio": "9-16",
+      "color": "#B1B0CA"
+    },
+    {
       "guid": "#20261215T1028",
       "fullTime": "10:28 AM • December 15, 2026",
       "image": "https://current-status.com/assets/img/content/20261215T1028.webp",
