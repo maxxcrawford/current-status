@@ -1,6 +1,16 @@
 {
   "posts": [
     {
+      "guid": "#20261225T1938",
+      "fullTime": "7:38 PM • December 25, 2026",
+      "image": "https://current-status.com/assets/img/content/20261225T1938.webp",
+      "threadsImage": "https://current-status.com/assets/img/content/20261225T1938.jpg",
+      "displayImage": "assets/img/content/20261225T1938.webp",
+      "imageAltDesc": "Gonzo and Rizzo the Rat dressed in Victorian clothing on a snowy street in The Muppet Christmas Carol.",
+      "ratio": "1-2",
+      "color": "#5F4543"
+    },
+    {
       "guid": "#20261216T1430",
       "fullTime": "2:30 PM • December 16, 2026",
       "image": "https://current-status.com/assets/img/content/20261216T1430.webp",
