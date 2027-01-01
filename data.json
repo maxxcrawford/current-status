@@ -1,6 +1,16 @@
 {
   "posts": [
     {
+      "guid": "#20261231T2319",
+      "fullTime": "11:19 PM • December 31, 2026",
+      "image": "https://current-status.com/assets/img/content/20261231T2319.webp",
+      "threadsImage": "https://current-status.com/assets/img/content/20261231T2319.jpg",
+      "displayImage": "assets/img/content/20261231T2319.webp",
+      "imageAltDesc": "Billy Crystal and Meg Ryan smiling at each other amid a crowded New Year’s Eve party in When Harry Met Sally.",
+      "ratio": "9-16",
+      "color": "#0D1421"
+    },
+    {
       "guid": "#20261225T1938",
       "fullTime": "7:38 PM • December 25, 2026",
       "image": "https://current-status.com/assets/img/content/20261225T1938.webp",
