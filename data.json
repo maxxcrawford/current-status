@@ -1,6 +1,16 @@
 {
   "posts": [
     {
+      "guid": "#20270101T1032",
+      "fullTime": "10:32 AM • January 1, 2027",
+      "image": "https://current-status.com/assets/img/content/20270101T1032.webp",
+      "threadsImage": "https://current-status.com/assets/img/content/20270101T1032.jpg",
+      "displayImage": "assets/img/content/20270101T1032.webp",
+      "imageAltDesc": "Two women wearing black and heavy eye makeup roll their eyes in a grainy webcam video.",
+      "ratio": "3-4",
+      "color": "#100D09"
+    },
+    {
       "guid": "#20261231T2319",
       "fullTime": "11:19 PM • December 31, 2026",
       "image": "https://current-status.com/assets/img/content/20261231T2319.webp",
